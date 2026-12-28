@@ -1,0 +1,25 @@
+{
+    "iris": {
+        "url": "http://127.0.0.1:3000",
+        "username": "User",
+        "password": "",
+        "verifyTls": true
+    },
+    "commands": {
+        "prefixes": [
+            "!",
+            "/"
+        ],
+        "owners": [],
+        "unknownReply": false,
+        "fromMe": false
+    },
+    "permissions": {
+        "admin": false,
+        "exec": false,
+        "eval": false
+    },
+    "updates": {
+        "intervalSeconds": 3600
+    }
+}
