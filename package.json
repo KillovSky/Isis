@@ -1,17 +1,17 @@
 {
   "name": "isis",
-  "version": "1.0.0",
-  "build_date": "03-08-2024",
+  "version": "2.0.0",
+  "build_date": "27-12-2026",
   "build_name": "mercury",
   "private": "true",
-  "description": "O Projeto Ísis é um plugin opcional em Python para o Projeto Íris, permitindo a implementação de QUALQUER funcionalidade Python, incluindo algoritmos complexos e modelos avançados de IA, como Transformers e GPT4All. Isso elimina a necessidade de editar o código principal da Íris ou aprender Node.js (JavaScript) para editá-la.",
+  "description": "Plugin em Python para a Iris 2.0: recebe mensagens por Socket.IO e usa os recursos da Iris pela API REST.",
   "main": "start.py",
   "scripts": {
     "start": "python start.py",
-    "install": "pip install -r requirements.txt"
+    "setup": "pip install -r requirements.txt"
   },
   "author": "KillovSky",
-  "documentation": "https://github.com/KillovSky/Isis/wiki",
+  "documentation": "https://github.com/KillovSky/Isis/tree/main/docs",
   "homepage": "https://github.com/KillovSky/Isis",
   "repository": {
     "type": "git",
@@ -39,6 +39,6 @@
   ],
   "devDependencies": {},
   "directories": {
-    "src": "src"
+    "doc": "docs"
   }
 }

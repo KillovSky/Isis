@@ -1,0 +1,572 @@
+{
+ "send": {
+  "method": "POST",
+  "path": "/api/dashboard/send",
+  "required": [
+   "chatId",
+   "text"
+  ],
+  "optional": [
+   "mentions",
+   "quotedMsgKey",
+   "quotedBody",
+   "quotedMediaType",
+   "senderParticipant"
+  ],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Envia texto, com menções e resposta citando outra mensagem."
+ },
+ "sendMedia": {
+  "method": "POST",
+  "path": "/api/dashboard/send-media",
+  "required": [
+   "chatId",
+   "mediaBase64",
+   "mimetype"
+  ],
+  "optional": [
+   "caption",
+   "filename",
+   "asSticker",
+   "asGif",
+   "ptt",
+   "quotedMsgKey"
+  ],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Envia imagem, vídeo, áudio, documento ou figurinha."
+ },
+ "sendToNumber": {
+  "method": "POST",
+  "path": "/api/dashboard/send-to-any",
+  "required": [
+   "number",
+   "text"
+  ],
+  "optional": [],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Envia texto a um número sem conversa prévia."
+ },
+ "react": {
+  "method": "POST",
+  "path": "/api/dashboard/react",
+  "required": [
+   "chatId",
+   "msgId",
+   "emoji"
+  ],
+  "optional": [
+   "remoteJid",
+   "fromMe",
+   "senderId",
+   "body"
+  ],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Reage a uma mensagem (emoji vazio remove)."
+ },
+ "edit": {
+  "method": "POST",
+  "path": "/api/dashboard/edit-message",
+  "required": [
+   "chatId",
+   "msgId",
+   "newText"
+  ],
+  "optional": [
+   "remoteJid"
+  ],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Edita uma mensagem enviada pelo bot."
+ },
+ "delete": {
+  "method": "POST",
+  "path": "/api/dashboard/delete-message",
+  "required": [
+   "chatId",
+   "msgId"
+  ],
+  "optional": [
+   "remoteJid",
+   "fromMe"
+  ],
+  "permission": "admin",
+  "group": "Mensagens",
+  "description": "Apaga uma mensagem para todos."
+ },
+ "pin": {
+  "method": "POST",
+  "path": "/api/dashboard/pin-message",
+  "required": [
+   "chatId",
+   "msgId"
+  ],
+  "optional": [
+   "remoteJid",
+   "fromMe",
+   "duration"
+  ],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Fixa uma mensagem (duration em segundos, padrão 86400)."
+ },
+ "forward": {
+  "method": "POST",
+  "path": "/api/dashboard/forward",
+  "required": [
+   "toChatId",
+   "fromChatId",
+   "msgId"
+  ],
+  "optional": [],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "LIMITADO na Iris atual: envia só um aviso de encaminhamento, não o conteúdo original."
+ },
+ "presence": {
+  "method": "POST",
+  "path": "/api/dashboard/presence",
+  "required": [
+   "chatId"
+  ],
+  "optional": [
+   "presence"
+  ],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "composing, recording, available, paused ou unavailable."
+ },
+ "presenceSubscribe": {
+  "method": "POST",
+  "path": "/api/dashboard/presence-subscribe",
+  "required": [
+   "chatId"
+  ],
+  "optional": [],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Assina a presença de um contato."
+ },
+ "markRead": {
+  "method": "POST",
+  "path": "/api/dashboard/read",
+  "required": [
+   "chatId"
+  ],
+  "optional": [],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "LIMITADO na Iris atual: apenas envia presença \"available\"."
+ },
+ "history": {
+  "method": "POST",
+  "path": "/api/dashboard/history",
+  "required": [
+   "chatId",
+   "oldestId"
+  ],
+  "optional": [
+   "fromMe",
+   "timestamp",
+   "count"
+  ],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Pede ao WhatsApp mensagens mais antigas (count de 1 a 100)."
+ },
+ "rejectCall": {
+  "method": "POST",
+  "path": "/api/dashboard/reject-call",
+  "required": [
+   "callId",
+   "callFrom"
+  ],
+  "optional": [],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Rejeita uma chamada."
+ },
+ "label": {
+  "method": "POST",
+  "path": "/api/dashboard/label",
+  "required": [
+   "chatId",
+   "labelId"
+  ],
+  "optional": [
+   "messageId",
+   "remove"
+  ],
+  "permission": null,
+  "group": "Mensagens",
+  "description": "Etiquetas (somente WhatsApp Business)."
+ },
+ "groups": {
+  "method": "GET",
+  "path": "/api/dashboard/groups",
+  "required": [],
+  "optional": [],
+  "permission": null,
+  "group": "Grupos",
+  "description": "Lista os grupos e os recursos ligados em cada um."
+ },
+ "group": {
+  "method": "GET",
+  "path": "/api/dashboard/groups/{chatId}",
+  "required": [
+   "chatId"
+  ],
+  "optional": [],
+  "permission": null,
+  "group": "Grupos",
+  "description": "Detalhes, membros, prefixo e idioma do grupo."
+ },
+ "participants": {
+  "method": "GET",
+  "path": "/api/dashboard/group-participants",
+  "required": [
+   "chatId"
+  ],
+  "optional": [],
+  "permission": null,
+  "group": "Grupos",
+  "description": "Participantes em tempo real."
+ },
+ "groupUpdate": {
+  "method": "PATCH",
+  "path": "/api/dashboard/groups/{chatId}",
+  "required": [
+   "chatId"
+  ],
+  "optional": [
+   "feature",
+   "enabled",
+   "ignore_group",
+   "lang",
+   "prefix"
+  ],
+  "permission": "admin",
+  "group": "Grupos",
+  "description": "Altera UM item por chamada. feature: leveling, welcome, farewell, antilink, antispam, muteall."
+ },
+ "groupSettings": {
+  "method": "POST",
+  "path": "/api/dashboard/group-settings",
+  "required": [
+   "chatId"
+  ],
+  "optional": [
+   "subject",
+   "desc",
+   "restrict"
+  ],
+  "permission": "admin",
+  "group": "Grupos",
+  "description": "Nome, descrição e restrição. A Iris responde ok mesmo se o WhatsApp recusar."
+ },
+ "promote": {
+  "method": "POST",
+  "path": "/api/dashboard/member/promote",
+  "required": [
+   "chatId",
+   "userId"
+  ],
+  "optional": [],
+  "permission": "admin",
+  "group": "Grupos",
+  "description": "Promove a administrador."
+ },
+ "demote": {
+  "method": "POST",
+  "path": "/api/dashboard/member/demote",
+  "required": [
+   "chatId",
+   "userId"
+  ],
+  "optional": [],
+  "permission": "admin",
+  "group": "Grupos",
+  "description": "Remove o cargo de administrador."
+ },
+ "remove": {
+  "method": "POST",
+  "path": "/api/dashboard/member/remove",
+  "required": [
+   "chatId",
+   "userId"
+  ],
+  "optional": [],
+  "permission": "admin",
+  "group": "Grupos",
+  "description": "Remove o membro do grupo."
+ },
+ "inviteLink": {
+  "method": "GET",
+  "path": "/api/dashboard/group-invite",
+  "required": [
+   "chatId"
+  ],
+  "optional": [],
+  "permission": "admin",
+  "group": "Grupos",
+  "description": "Obtém o link de convite."
+ },
+ "inviteReset": {
+  "method": "POST",
+  "path": "/api/dashboard/group-invite-reset",
+  "required": [
+   "chatId"
+  ],
+  "optional": [],
+  "permission": "admin",
+  "group": "Grupos",
+  "description": "Revoga e gera um novo link."
+ },
+ "disappearing": {
+  "method": "POST",
+  "path": "/api/dashboard/disappearing",
+  "required": [
+   "chatId"
+  ],
+  "optional": [
+   "duration"
+  ],
+  "permission": "admin",
+  "group": "Grupos",
+  "description": "Mensagens temporárias: 0, 86400, 604800 ou 7776000."
+ },
+ "channelCreate": {
+  "method": "POST",
+  "path": "/api/dashboard/channels/create",
+  "required": [
+   "name"
+  ],
+  "optional": [
+   "description"
+  ],
+  "permission": "admin",
+  "group": "Canais, comunidades e usuários",
+  "description": "Cria um canal."
+ },
+ "channelFollow": {
+  "method": "POST",
+  "path": "/api/dashboard/channels/follow",
+  "required": [
+   "jid"
+  ],
+  "optional": [
+   "unfollow"
+  ],
+  "permission": null,
+  "group": "Canais, comunidades e usuários",
+  "description": "Segue ou deixa de seguir um canal."
+ },
+ "communityCreate": {
+  "method": "POST",
+  "path": "/api/dashboard/communities/create",
+  "required": [
+   "subject"
+  ],
+  "optional": [
+   "body"
+  ],
+  "permission": "admin",
+  "group": "Canais, comunidades e usuários",
+  "description": "Cria uma comunidade."
+ },
+ "profile": {
+  "method": "GET",
+  "path": "/api/dashboard/profile/{userId}",
+  "required": [
+   "userId"
+  ],
+  "optional": [],
+  "permission": null,
+  "group": "Canais, comunidades e usuários",
+  "description": "Perfil: economia, nível por grupo e dados pessoais."
+ },
+ "block": {
+  "method": "POST",
+  "path": "/api/dashboard/block",
+  "required": [
+   "userId"
+  ],
+  "optional": [
+   "block"
+  ],
+  "permission": "admin",
+  "group": "Canais, comunidades e usuários",
+  "description": "Marca/desmarca ban no banco da Iris (não bloqueia o contato no WhatsApp)."
+ },
+ "messages": {
+  "method": "GET",
+  "path": "/api/dashboard/messages",
+  "required": [],
+  "optional": [
+   "chatId",
+   "limit"
+  ],
+  "permission": null,
+  "group": "Consulta e sistema",
+  "description": "Buffer de mensagens recentes (máx. 200)."
+ },
+ "lastMessages": {
+  "method": "GET",
+  "path": "/api/dashboard/last-messages",
+  "required": [],
+  "optional": [],
+  "permission": null,
+  "group": "Consulta e sistema",
+  "description": "Última mensagem de cada conversa."
+ },
+ "media": {
+  "method": "GET",
+  "path": "/api/dashboard/media",
+  "required": [
+   "chatId",
+   "id"
+  ],
+  "optional": [],
+  "permission": null,
+  "group": "Consulta e sistema",
+  "description": "Baixa a mídia de uma mensagem recente. Resposta binária."
+ },
+ "health": {
+  "method": "GET",
+  "path": "/health",
+  "required": [],
+  "optional": [],
+  "permission": null,
+  "group": "Consulta e sistema",
+  "description": "Verifica se a Iris está no ar."
+ },
+ "myIp": {
+  "method": "GET",
+  "path": "/api/my-ip",
+  "required": [],
+  "optional": [],
+  "permission": null,
+  "group": "Consulta e sistema",
+  "description": "IP do parceiro como a Iris o enxerga."
+ },
+ "logout": {
+  "method": "POST",
+  "path": "/logout",
+  "required": [],
+  "optional": [],
+  "permission": null,
+  "group": "Consulta e sistema",
+  "description": "Encerra a sessão atual. A próxima ação faz login de novo."
+ },
+ "stats": {
+  "method": "GET",
+  "path": "/api/stats",
+  "required": [],
+  "optional": [],
+  "permission": null,
+  "group": "Consulta e sistema",
+  "description": "Uptime, memória e versão do Node."
+ },
+ "shellInfo": {
+  "method": "GET",
+  "path": "/api/shell-info",
+  "required": [],
+  "optional": [],
+  "permission": null,
+  "group": "Consulta e sistema",
+  "description": "Shell e plataforma do servidor."
+ },
+ "logs": {
+  "method": "GET",
+  "path": "/api/logs",
+  "required": [],
+  "optional": [],
+  "permission": null,
+  "group": "Consulta e sistema",
+  "description": "Últimas 500 linhas de log."
+ },
+ "terminalConfig": {
+  "method": "GET",
+  "path": "/api/config",
+  "required": [],
+  "optional": [],
+  "permission": "admin",
+  "group": "Administração (cuidado)",
+  "description": "Configuração do terminal, sem segredos."
+ },
+ "terminalConfigSet": {
+  "method": "PUT",
+  "path": "/api/config",
+  "required": [],
+  "optional": [],
+  "permission": "admin",
+  "group": "Administração (cuidado)",
+  "description": "Altera a configuração do terminal em memória. Campos livres."
+ },
+ "irisConfig": {
+  "method": "GET",
+  "path": "/api/iris-config",
+  "required": [],
+  "optional": [],
+  "permission": "admin",
+  "group": "Administração (cuidado)",
+  "description": "Lê o config.json da Iris, sem secretKey."
+ },
+ "irisConfigSet": {
+  "method": "PUT",
+  "path": "/api/iris-config",
+  "required": [],
+  "optional": [],
+  "permission": "admin",
+  "group": "Administração (cuidado)",
+  "description": "Grava no config.json da Iris. Campos livres."
+ },
+ "ips": {
+  "method": "GET",
+  "path": "/api/ips",
+  "required": [],
+  "optional": [],
+  "permission": "admin",
+  "group": "Administração (cuidado)",
+  "description": "IPs com tentativas de login."
+ },
+ "ipsClear": {
+  "method": "DELETE",
+  "path": "/api/ips",
+  "required": [],
+  "optional": [],
+  "permission": "admin",
+  "group": "Administração (cuidado)",
+  "description": "Desbloqueia todos os IPs."
+ },
+ "ipUnblock": {
+  "method": "DELETE",
+  "path": "/api/ips/{ip}",
+  "required": [
+   "ip"
+  ],
+  "optional": [],
+  "permission": "admin",
+  "group": "Administração (cuidado)",
+  "description": "Desbloqueia um IP."
+ },
+ "exec": {
+  "method": "POST",
+  "path": "/exec",
+  "required": [
+   "command"
+  ],
+  "optional": [
+   "cwd",
+   "timeoutMs",
+   "mode",
+   "replBin"
+  ],
+  "permission": "exec",
+  "group": "Administração (cuidado)",
+  "description": "Executa comando no SERVIDOR da Iris. mode: shell, node ou repl."
+ }
+}
